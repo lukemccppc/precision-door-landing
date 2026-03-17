@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Precision Door — Southwest Florida's Garage Door Experts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #0c1b33;
+      --navy-mid: #162444;
+      --steel: #1e3a5f;
+      --orange: #f5760a;
+      --orange-light: #ff8f2b;
+      --gold: #f5c842;
+      --white: #ffffff;
+      --off-white: #f7f8fa;
+      --gray-100: #eef0f4;
+      --gray-200: #d4d9e3;
+      --gray-400: #8a93a8;
+      --gray-600: #505a70;
+      --text: #1a2133;
+      --radius: 12px;
+      --shadow-sm: 0 2px 8px rgba(12,27,51,0.08);
+      --shadow-md: 0 8px 32px rgba(12,27,51,0.14);
+      --shadow-lg: 0 24px 64px rgba(12,27,51,0.22);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Barlow', sans-serif;
+      background: var(--off-white);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: var(--navy);
+      padding: 0 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--orange);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-icon svg { width: 24px; height: 24px; fill: white; }
+
+    .logo-text {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: white;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .logo-text span { color: var(--orange); }
+
+    .header-phone {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: white;
+      font-weight: 600;
+      font-size: 1.1rem;
+      text-decoration: none;
+    }
+
+    .header-phone svg { width: 18px; height: 18px; fill: var(--orange); flex-shrink: 0; }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--navy);
+      padding: 80px 5% 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+      min-height: calc(100vh - 72px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -100px;
+      right: -200px;
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(245,118,10,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      padding-top: 40px;
+      padding-bottom: 80px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(245,118,10,0.15);
+      border: 1px solid rgba(245,118,10,0.3);
+      color: var(--orange-light);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 24px;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: var(--orange);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.4); }
+    }
+
+    .hero h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(2.8rem, 5vw, 4.5rem);
+      font-weight: 800;
+      line-height: 1.0;
+      color: var(--white);
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 .accent { color: var(--orange); }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.6;
+      margin-bottom: 36px;
+      max-width: 420px;
+    }
+
+    .trust-row {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.8);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .trust-item svg {
+      width: 18px;
+      height: 18px;
+      fill: var(--gold);
+      flex-shrink: 0;
+    }
+
+    /* ── QUIZ CARD ── */
+    .quiz-wrap {
+      position: relative;
+      z-index: 1;
+      padding-bottom: 80px;
+    }
+
+    .quiz-card {
+      background: white;
+      border-radius: 20px;
+      box-shadow: var(--shadow-lg), 0 0 0 1px rgba(255,255,255,0.05);
+      overflow: hidden;
+      max-width: 520px;
+    }
+
+    .quiz-header {
+      background: linear-gradient(135deg, var(--steel), var(--navy-mid));
+      padding: 24px 28px 20px;
+      border-bottom: 3px solid var(--orange);
+    }
+
+    .quiz-header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .quiz-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: white;
+    }
+
+    .quiz-step-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--orange-light);
+      letter-spacing: 0.05em;
+    }
+
+    .progress-track {
+      height: 4px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--orange), var(--orange-light));
+      border-radius: 2px;
+      transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      width: 14.2%;
+    }
+
+    .quiz-body {
+      padding: 28px;
+    }
+
+    /* Step panels */
+    .step-panel {
+      display: none;
+      animation: fadeSlide 0.3s ease;
+    }
+
+    .step-panel.active { display: block; }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .step-question {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.2;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .step-sub {
+      font-size: 0.88rem;
+      color: var(--gray-400);
+      margin-bottom: 22px;
+      line-height: 1.4;
+    }
+
+    /* Choice Grid */
+    .choice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .choice-grid.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    .choice-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border: 2px solid var(--gray-200);
+      border-radius: var(--radius);
+      background: var(--gray-100);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: left;
+      width: 100%;
+      font-family: 'Barlow', sans-serif;
+    }
+
+    .choice-btn:hover {
+      border-color: var(--orange);
+      background: rgba(245,118,10,0.05);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .choice-btn.selected {
+      border-color: var(--orange);
+      background: rgba(245,118,10,0.08);
+      box-shadow: 0 0 0 1px var(--orange);
+    }
+
+    .choice-icon {
+      width: 40px;
+      height: 40px;
+      background: white;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.3rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .choice-btn.selected .choice-icon {
+      background: var(--orange);
+    }
+
+    .choice-label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .choice-desc {
+      font-size: 0.75rem;
+      color: var(--gray-400);
+      margin-top: 2px;
+      font-weight: 400;
+    }
+
+    /* Form fields */
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .form-row.full { grid-template-columns: 1fr; }
+
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+
+    .form-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--gray-600);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .form-input {
+      padding: 12px 14px;
+      border: 2px solid var(--gray-200);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: 'Barlow', sans-serif;
+      color: var(--text);
+      background: var(--gray-100);
+      transition: border-color 0.15s;
+      outline: none;
+    }
+
+    .form-input:focus {
+      border-color: var(--orange);
+      background: white;
+    }
+
+    .form-input::placeholder { color: var(--gray-400); }
+
+    /* Navigation */
+    .quiz-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 24px;
+      gap: 12px;
+    }
+
+    .btn-back {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border: 2px solid var(--gray-200);
+      border-radius: 8px;
+      background: transparent;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      font-family: 'Barlow', sans-serif;
+      color: var(--gray-600);
+      transition: all 0.15s;
+    }
+
+    .btn-back:hover {
+      border-color: var(--gray-400);
+      color: var(--text);
+    }
+
+    .btn-back.hidden { visibility: hidden; }
+
+    .btn-next {
+      flex: 1;
+      padding: 14px 24px;
+      background: var(--orange);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-next:hover {
+      background: var(--orange-light);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(245,118,10,0.35);
+    }
+
+    .btn-next:disabled {
+      background: var(--gray-200);
+      color: var(--gray-400);
+      transform: none;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    .btn-next svg, .btn-back svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    /* Step 7: Confirmation */
+    .confirm-wrap {
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    .confirm-icon {
+      width: 72px;
+      height: 72px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      box-shadow: 0 8px 24px rgba(16,185,129,0.3);
+    }
+
+    .confirm-icon svg { width: 36px; height: 36px; fill: white; }
+
+    .confirm-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .confirm-sub {
+      font-size: 0.95rem;
+      color: var(--gray-600);
+      line-height: 1.6;
+    }
+
+    .confirm-details {
+      background: var(--gray-100);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin: 20px 0;
+      text-align: left;
+    }
+
+    .confirm-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      padding: 5px 0;
+      border-bottom: 1px solid var(--gray-200);
+    }
+
+    .confirm-row:last-child { border-bottom: none; }
+    .confirm-row .label { color: var(--gray-400); font-weight: 500; }
+    .confirm-row .value { font-weight: 600; color: var(--text); }
+
+    /* ── SOCIAL PROOF BAR ── */
+    .proof-bar {
+      background: var(--orange);
+      padding: 14px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .proof-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: white;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .proof-item svg { width: 18px; height: 18px; fill: white; opacity: 0.85; }
+
+    /* ── WHY SECTION ── */
+    .why-section {
+      padding: 80px 5%;
+      background: white;
+    }
+
+    .section-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text);
+      line-height: 1.05;
+      margin-bottom: 12px;
+    }
+
+    .section-sub {
+      font-size: 1rem;
+      color: var(--gray-600);
+      line-height: 1.6;
+      max-width: 500px;
+      margin-bottom: 48px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .feature-card {
+      padding: 28px 24px;
+      background: var(--off-white);
+      border-radius: 14px;
+      border: 1px solid var(--gray-100);
+      transition: box-shadow 0.2s;
+    }
+
+    .feature-card:hover { box-shadow: var(--shadow-md); }
+
+    .feature-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--orange);
+      line-height: 1;
+      margin-bottom: 10px;
+      opacity: 0.8;
+    }
+
+    .feature-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .feature-desc {
+      font-size: 0.9rem;
+      color: var(--gray-600);
+      line-height: 1.55;
+    }
+
+    /* ── REVIEWS ── */
+    .reviews-section {
+      padding: 80px 5%;
+      background: var(--navy);
+    }
+
+    .reviews-section .section-title { color: white; }
+    .reviews-section .section-sub { color: rgba(255,255,255,0.5); }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .review-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 24px;
+    }
+
+    .stars {
+      display: flex;
+      gap: 3px;
+      margin-bottom: 14px;
+    }
+
+    .stars svg { width: 16px; height: 16px; fill: var(--gold); }
+
+    .review-text {
+      font-size: 0.92rem;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .reviewer {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .reviewer-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--steel);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--orange-light);
+      flex-shrink: 0;
+    }
+
+    .reviewer-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: white;
+    }
+
+    .reviewer-date { font-size: 0.75rem; color: rgba(255,255,255,0.35); }
+
+    /* ── CTA BOTTOM ── */
+    .cta-section {
+      background: linear-gradient(135deg, var(--orange) 0%, #d4640a 100%);
+      padding: 64px 5%;
+      text-align: center;
+    }
+
+    .cta-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      color: white;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .cta-sub {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 32px;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 18px 40px;
+      background: var(--navy);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.15s;
+      text-decoration: none;
+    }
+
+    .cta-btn:hover {
+      background: var(--navy-mid);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(12,27,51,0.3);
+    }
+
+    .cta-btn svg { width: 20px; height: 20px; fill: var(--orange); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 32px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-copy {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.3);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-links a {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.35);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .footer-links a:hover { color: var(--orange); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 48px;
+      }
+      .hero-content { padding-bottom: 0; }
+      .quiz-wrap { padding-bottom: 48px; }
+      .quiz-card { max-width: 100%; }
+      .features-grid, .reviews-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .features-grid, .reviews-grid { grid-template-columns: 1fr; }
+      .choice-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .proof-bar { gap: 16px; flex-direction: column; }
+      .hero h1 { font-size: 2.4rem; }
+      header { padding: 0 4%; }
+      .header-phone span.phone-text { display: none; }
+    }
+
+    /* Date picker rows */
+    .date-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .time-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .time-btn {
+      padding: 10px 8px;
+      border: 2px solid var(--gray-200);
+      border-radius: 8px;
+      background: var(--gray-100);
+      cursor: pointer;
+      font-family: 'Barlow', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--gray-600);
+      text-align: center;
+      transition: all 0.15s;
+    }
+
+    .time-btn:hover {
+      border-color: var(--orange);
+      background: rgba(245,118,10,0.06);
+    }
+
+    .time-btn.selected {
+      border-color: var(--orange);
+      background: rgba(245,118,10,0.1);
+      color: var(--orange);
+    }
+
+    .time-btn.unavailable {
+      opacity: 0.35;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    /* Inline alert */
+    .quiz-alert {
+      background: rgba(245,118,10,0.08);
+      border: 1px solid rgba(245,118,10,0.25);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.83rem;
+      color: var(--text);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .quiz-alert svg { width: 16px; height: 16px; fill: var(--orange); flex-shrink: 0; margin-top: 1px; }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24"><path d="M3 5v14h18V5H3zm16 12H5V7h14v10zM7 9h10v2H7zm0 4h7v2H7z"/></svg>
+    </div>
+    <div class="logo-text">Precision <span>Door</span></div>
+  </div>
+  <a href="tel:+12399000000" class="header-phone">
+    <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+    <span class="phone-text">(239) 900-0000</span>
+  </a>
+</header>
+
+<!-- HERO + QUIZ -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">Southwest Florida's #1 Rated</div>
+    <h1>Get Your<br/><span class="accent">Garage Door</span><br/>Fixed Today</h1>
+    <p class="hero-sub">
+      Same-day service available. Answer 4 quick questions and we'll match you with a technician in your area — no phone tag, no waiting.
+    </p>
+    <div class="trust-row">
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        4.9/5 Stars (1,200+ Reviews)
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+        Serving All of SWFL
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>
+        Same-Day Appointments
+      </div>
+    </div>
+  </div>
+
+  <div class="quiz-wrap">
+    <div class="quiz-card" id="quizCard">
+
+      <!-- Quiz Header -->
+      <div class="quiz-header">
+        <div class="quiz-header-top">
+          <div class="quiz-title">Book Your Service</div>
+          <div class="quiz-step-label" id="stepLabel">Step 1 of 6</div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="quiz-body">
+
+        <!-- STEP 1: Service Type -->
+        <div class="step-panel active" id="step1">
+          <div class="step-question">What brings you in today?</div>
+          <div class="step-sub">Select the service that best fits your needs.</div>
+          <div class="choice-grid">
+            <button class="choice-btn" data-step="1" data-value="repair" onclick="selectChoice(this, 1)">
+              <div class="choice-icon">🔧</div>
+              <div>
+                <div class="choice-label">Garage Door Repair</div>
+                <div class="choice-desc">Something's broken or not working</div>
+              </div>
+            </button>
+            <button class="choice-btn" data-step="1" data-value="new-door" onclick="selectChoice(this, 1)">
+              <div class="choice-icon">🚪</div>
+              <div>
+                <div class="choice-label">New Door Install</div>
+                <div class="choice-desc">Replace or upgrade my door</div>
+              </div>
+            </button>
+            <button class="choice-btn" data-step="1" data-value="opener" onclick="selectChoice(this, 1)">
+              <div class="choice-icon">📡</div>
+              <div>
+                <div class="choice-label">Opener / Remote</div>
+                <div class="choice-desc">Opener issues or new install</div>
+              </div>
+            </button>
+            <button class="choice-btn" data-step="1" data-value="tune-up" onclick="selectChoice(this, 1)">
+              <div class="choice-icon">⚙️</div>
+              <div>
+                <div class="choice-label">Tune-Up / Maintenance</div>
+                <div class="choice-desc">Annual service or safety check</div>
+              </div>
+            </button>
+          </div>
+          <div class="quiz-nav">
+            <button class="btn-back hidden">
+              <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+              Back
+            </button>
+            <button class="btn-next" id="next1" disabled onclick="goNext(1)">
+              Continue
+              <svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 2: Issue / Part -->
+        <div class="step-panel" id="step2">
+          <div class="step-question">What part needs attention?</div>
+          <div class="step-sub">Pick the best description — helps us send the right tech.</div>
+          <div class="choice-grid single-col" id="step2choices">
+            <button class="choice-btn" data-step="2" data-value="spring" onclick="selectChoice(this, 2)">
+              <div class="choice-icon">🔩</div>
+              <div>
+                <div class="choice-label">Spring(s)</div>
+                <div class="choice-desc">Won't open, loud bang, or visibly broken</div>
+              </div>
+            </button>
+            <button class="choice-btn" data-step="2" data-value="panel" onclick="selectChoice(this, 2)">
+              <div class="choice-icon">🟫</div>
+              <div>
+                <div class="choice-label">Panels / Door</div>
+                <div class="choice-desc">Dented, cracked, bent, or off track</div>
+              </div>
+            </button>
+            <button class="choice-btn" data-step="2" data-value="cable" onclick="selectChoice(this, 2)">
+              <div class="choice-icon">〰️</div>
+              <div>
+                <div class="choice-label">Cable / Track</div>
+                <div class="choice-desc">Frayed cables or door won't stay straight</div>
+              </div>
+            </button>
+            <button class="choice-btn" data-step="2" data-value="opener-issue" onclick="selectChoice(this, 2)">
+              <div class="choice-icon">📡</div>
+              <div>
+                <div class="choice-label">Opener / Motor</div>
+                <div class="choice-desc">Won't respond, noisy, light issues</div>
+              </div>
+            </button>
+          </div>
+          <div class="quiz-nav">
+            <button class="btn-back" onclick="goBack(2)">
+              <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+              Back
+            </button>
+            <button class="btn-next" id="next2" disabled onclick="goNext(2)">
+              Continue
+              <svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 3: Property Type -->
+        <div class="step-panel" id="step3">
+          <div class="step-question">What type of property?</div>
+          <div class="step-sub">We serve both residential and commercial customers.</div>
+          <div class="choice-grid">
+            <button class="choice-btn" data-step="3" data-value="residential" onclick="selectChoice(this, 3)">
+              <div class="choice-icon">🏠</div>
+              <div>
+                <div class="choice-label">Residential</div>
+                <div class="choice-desc">Home or townhome</div>
+              </div>
+            </button>
+            <button class="choice-btn" data-step="3" data-value="commercial" onclick="selectChoice(this, 3)">
+              <div class="choice-icon">🏢</div>
+              <div>
+                <div class="choice-label">Commercial</div>
+                <div class="choice-desc">Business or warehouse</div>
+              </div>
+            </button>
+          </div>
+          <div class="quiz-nav">
+            <button class="btn-back" onclick="goBack(3)">
+              <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+              Back
+            </button>
+            <button class="btn-next" id="next3" disabled onclick="goNext(3)">
+              Continue
+              <svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 4: Schedule -->
+        <div class="step-panel" id="step4">
+          <div class="step-question">When works for you?</div>
+          <div class="step-sub">We have openings as soon as today. Select your preferred date.</div>
+
+          <div class="date-row">
+            <div class="form-group">
+              <label class="form-label">Preferred Date</label>
+              <input type="date" class="form-input" id="prefDate" onchange="checkStep4()" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Alternate Date</label>
+              <input type="date" class="form-input" id="altDate" />
+            </div>
+          </div>
+
+          <label class="form-label" style="display:block;margin-top:14px;margin-bottom:6px;">Preferred Window</label>
+          <div class="time-grid">
+            <button class="time-btn" onclick="selectTime(this)">8am – 10am</button>
+            <button class="time-btn" onclick="selectTime(this)">10am – 12pm</button>
+            <button class="time-btn" onclick="selectTime(this)">12pm – 2pm</button>
+            <button class="time-btn" onclick="selectTime(this)">2pm – 4pm</button>
+            <button class="time-btn" onclick="selectTime(this)">4pm – 6pm</button>
+            <button class="time-btn unavailable">6pm – 8pm</button>
+          </div>
+
+          <div class="quiz-nav" style="margin-top:20px;">
+            <button class="btn-back" onclick="goBack(4)">
+              <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+              Back
+            </button>
+            <button class="btn-next" id="next4" disabled onclick="goNext(4)">
+              Continue
+              <svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 5: Contact Info -->
+        <div class="step-panel" id="step5">
+          <div class="step-question">Almost there — your info</div>
+          <div class="step-sub">We'll use this to confirm your appointment. No spam, ever.</div>
+
+          <div class="quiz-alert">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+            Your info is only shared with your assigned technician.
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">First Name</label>
+              <input type="text" class="form-input" id="firstName" placeholder="John" oninput="checkStep5()" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Last Name</label>
+              <input type="text" class="form-input" id="lastName" placeholder="Smith" oninput="checkStep5()" />
+            </div>
+          </div>
+          <div class="form-row full">
+            <div class="form-group">
+              <label class="form-label">Phone Number</label>
+              <input type="tel" class="form-input" id="phone" placeholder="(239) 555-0123" oninput="checkStep5()" />
+            </div>
+          </div>
+          <div class="form-row full">
+            <div class="form-group">
+              <label class="form-label">Email Address</label>
+              <input type="email" class="form-input" id="email" placeholder="john@email.com" oninput="checkStep5()" />
+            </div>
+          </div>
+          <div class="form-row full">
+            <div class="form-group">
+              <label class="form-label">Service Address</label>
+              <input type="text" class="form-input" id="address" placeholder="1234 Palm Ave, Naples, FL" oninput="checkStep5()" />
+            </div>
+          </div>
+
+          <div class="quiz-nav">
+            <button class="btn-back" onclick="goBack(5)">
+              <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+              Back
+            </button>
+            <button class="btn-next" id="next5" disabled onclick="goNext(5)">
+              Confirm Booking
+              <svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 6: Confirmation -->
+        <div class="step-panel" id="step6">
+          <div class="confirm-wrap">
+            <div class="confirm-icon">
+              <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+            </div>
+            <div class="confirm-title">You're Booked!</div>
+            <p class="confirm-sub">
+              Our team will call you within <strong>30 minutes</strong> to confirm your appointment and send a technician profile.
+            </p>
+            <div class="confirm-details" id="confirmDetails">
+              <!-- Filled by JS -->
+            </div>
+            <p style="font-size:0.82rem;color:var(--gray-400);text-align:center;">
+              Questions? Call us anytime at <strong>(239) 900-0000</strong>
+            </p>
+          </div>
+        </div>
+
+      </div><!-- /quiz-body -->
+    </div><!-- /quiz-card -->
+  </div><!-- /quiz-wrap -->
+</section>
+
+<!-- PROOF BAR -->
+<div class="proof-bar">
+  <div class="proof-item">
+    <svg viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>
+    Same-Day Appointments Available
+  </div>
+  <div class="proof-item">
+    <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+    Licensed, Bonded & Insured
+  </div>
+  <div class="proof-item">
+    <svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>
+    Upfront, Flat-Rate Pricing
+  </div>
+  <div class="proof-item">
+    <svg viewBox="0 0 24 24"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg>
+    20,000+ Doors Repaired in SWFL
+  </div>
+</div>
+
+<!-- WHY SECTION -->
+<section class="why-section">
+  <div class="section-label">Why Precision Door</div>
+  <div class="section-title">Fast, Reliable,<br/>Done Right</div>
+  <p class="section-sub">We've been Southwest Florida's most trusted garage door company for over 20 years. Here's what sets us apart.</p>
+
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-num">30</div>
+      <div class="feature-title">Minute Callback</div>
+      <p class="feature-desc">Book online and our team will confirm your appointment within 30 minutes — no hold music, no phone tag.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-num">95%</div>
+      <div class="feature-title">Fixed on First Visit</div>
+      <p class="feature-desc">Our trucks are fully stocked with 1,000+ parts. We almost always resolve the issue in a single visit.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-num">5★</div>
+      <div class="feature-title">Average Rating</div>
+      <p class="feature-desc">Rated 4.9/5 across 1,200+ verified reviews on Google. We don't stop until you're 100% satisfied.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-num">24/7</div>
+      <div class="feature-title">Emergency Service</div>
+      <p class="feature-desc">Garage door broken overnight or on a weekend? We have emergency technicians available around the clock.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-num">$0</div>
+      <div class="feature-title">Service Call Fee</div>
+      <p class="feature-desc">When you book through this page, your $69 service call fee is waived. Flat-rate pricing with no surprises.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-num">2yr</div>
+      <div class="feature-title">Labor Warranty</div>
+      <p class="feature-desc">Every repair comes with a 2-year labor warranty. If it breaks again, we come back and fix it for free.</p>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-section">
+  <div class="section-label" style="color:var(--orange)">What Customers Say</div>
+  <div class="section-title" style="margin-bottom:40px;">Real Reviews from<br/>Real Neighbors</div>
+
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="stars">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <p class="review-text">"Spring broke on a Sunday morning and I couldn't get my car out. Booked online, they called within 15 minutes, and the tech was here by noon. Fixed in under an hour. Absolutely incredible service."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">MS</div>
+        <div>
+          <div class="reviewer-name">Mike S.</div>
+          <div class="reviewer-date">Naples, FL · 2 weeks ago</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="stars">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <p class="review-text">"Used the online booking form and it was so easy. The technician was professional, explained everything clearly, and the price was exactly what they quoted. Will never use anyone else."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">JR</div>
+        <div>
+          <div class="reviewer-name">Jennifer R.</div>
+          <div class="reviewer-date">Fort Myers, FL · 1 month ago</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="stars">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <p class="review-text">"Had a new door and opener installed. The whole process from booking to install was seamless. The crew was on time, clean, and finished in 3 hours. Looks amazing. Highly recommend!"</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">DL</div>
+        <div>
+          <div class="reviewer-name">David L.</div>
+          <div class="reviewer-date">Bonita Springs, FL · 3 weeks ago</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BOTTOM -->
+<section class="cta-section">
+  <div class="cta-title">Don't Wait in the Heat.<br/>Book Your Tech Now.</div>
+  <p class="cta-sub">Free $69 service call when you book online today.</p>
+  <a href="#quizCard" class="cta-btn" onclick="scrollToQuiz()">
+    <svg viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>
+    Book My Appointment
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">
+    <div class="logo-icon" style="width:32px;height:32px;">
+      <svg style="width:18px;height:18px;" viewBox="0 0 24 24"><path d="M3 5v14h18V5H3zm16 12H5V7h14v10zM7 9h10v2H7zm0 4h7v2H7z"/></svg>
+    </div>
+    <div class="logo-text" style="font-size:1rem;">Precision <span>Door</span></div>
+  </div>
+  <div class="footer-copy">© 2025 Precision Door Service of Southwest Florida. All rights reserved.</div>
+  <div class="footer-links">
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms</a>
+    <a href="#">Locations</a>
+  </div>
+</footer>
+
+<script>
+  // ── STATE ──
+  const state = {
+    step: 1,
+    totalSteps: 6,
+    choices: {},
+    selectedTime: null
+  };
+
+  const labels = {
+    'repair': 'Garage Door Repair',
+    'new-door': 'New Door Install',
+    'opener': 'Opener / Remote',
+    'tune-up': 'Tune-Up / Maintenance',
+    'spring': 'Spring(s)',
+    'panel': 'Panels / Door',
+    'cable': 'Cable / Track',
+    'opener-issue': 'Opener / Motor',
+    'residential': 'Residential',
+    'commercial': 'Commercial'
+  };
+
+  function selectChoice(btn, step) {
+    // Clear siblings
+    const parent = btn.closest('.choice-grid') || btn.parentElement;
+    parent.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    state.choices[step] = btn.dataset.value;
+
+    // Enable next
+    const nextBtn = document.getElementById('next' + step);
+    if (nextBtn) nextBtn.disabled = false;
+  }
+
+  function selectTime(btn) {
+    document.querySelectorAll('.time-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    state.selectedTime = btn.textContent.trim();
+    checkStep4();
+  }
+
+  function checkStep4() {
+    const date = document.getElementById('prefDate').value;
+    const next = document.getElementById('next4');
+    next.disabled = !(date && state.selectedTime);
+  }
+
+  function checkStep5() {
+    const fn = document.getElementById('firstName').value.trim();
+    const ln = document.getElementById('lastName').value.trim();
+    const ph = document.getElementById('phone').value.trim();
+    const em = document.getElementById('email').value.trim();
+    const ad = document.getElementById('address').value.trim();
+    const next = document.getElementById('next5');
+    next.disabled = !(fn && ln && ph && em && ad);
+  }
+
+  function updateProgress() {
+    const pct = ((state.step - 1) / (state.totalSteps - 1)) * 100;
+    document.getElementById('progressFill').style.width = Math.max(pct, 8) + '%';
+    const lbl = state.step < state.totalSteps
+      ? `Step ${state.step} of ${state.totalSteps - 1}`
+      : 'Complete!';
+    document.getElementById('stepLabel').textContent = lbl;
+  }
+
+  function showStep(n) {
+    document.querySelectorAll('.step-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('step' + n).classList.add('active');
+    state.step = n;
+    updateProgress();
+  }
+
+  function goNext(from) {
+    // Skip step 2 if not a repair
+    if (from === 1 && state.choices[1] !== 'repair') {
+      showStep(3);
+    } else if (from === 5) {
+      buildConfirmation();
+      showStep(6);
+    } else {
+      showStep(from + 1);
+    }
+    // Scroll quiz into view smoothly
+    document.getElementById('quizCard').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function goBack(from) {
+    if (from === 3 && state.choices[1] !== 'repair') {
+      showStep(1);
+    } else {
+      showStep(from - 1);
+    }
+    document.getElementById('quizCard').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function buildConfirmation() {
+    const service = labels[state.choices[1]] || '—';
+    const part = labels[state.choices[2]] || 'N/A';
+    const property = labels[state.choices[3]] || '—';
+    const date = document.getElementById('prefDate').value;
+    const time = state.selectedTime || '—';
+    const name = document.getElementById('firstName').value + ' ' + document.getElementById('lastName').value;
+    const addr = document.getElementById('address').value;
+
+    const formatted = date ? new Date(date + 'T12:00:00').toLocaleDateString('en-US', { weekday:'short', month:'long', day:'numeric' }) : '—';
+
+    document.getElementById('confirmDetails').innerHTML = `
+      <div class="confirm-row"><span class="label">Service</span><span class="value">${service}</span></div>
+      ${state.choices[1] === 'repair' ? `<div class="confirm-row"><span class="label">Part</span><span class="value">${part}</span></div>` : ''}
+      <div class="confirm-row"><span class="label">Property</span><span class="value">${property}</span></div>
+      <div class="confirm-row"><span class="label">Date</span><span class="value">${formatted}</span></div>
+      <div class="confirm-row"><span class="label">Window</span><span class="value">${time}</span></div>
+      <div class="confirm-row"><span class="label">Name</span><span class="value">${name}</span></div>
+      <div class="confirm-row"><span class="label">Address</span><span class="value">${addr}</span></div>
+    `;
+  }
+
+  function scrollToQuiz() {
+    document.getElementById('quizCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // Set today as min date
+  document.addEventListener('DOMContentLoaded', () => {
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('prefDate').min = today;
+    document.getElementById('altDate').min = today;
+    updateProgress();
+  });
+</script>
+</body>
+</html>
